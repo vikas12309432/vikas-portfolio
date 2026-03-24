@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply bg-[#030712] text-white font-body antialiased;
+    background-image:
+      radial-gradient(ellipse 100% 70% at 50% -10%, rgba(0,255,209,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 60%, rgba(139,92,246,0.05) 0%, transparent 50%);
+  }
+
+  ::selection { @apply bg-neon/20 text-neon; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-[#0a0f1a]; }
+  ::-webkit-scrollbar-thumb { @apply bg-neon/30 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-neon/60; }
+}
+
+@layer components {
+
+  /* ——— LAYOUT ——— */
+  .section { @apply py-28 px-6; }
+  .container { @apply max-w-6xl mx-auto; }
+
+  /* ——— TYPOGRAPHY ——— */
+  .heading-xl {
+    @apply font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight;
+  }
+  .heading-lg { @apply font-display text-4xl md:text-5xl font-bold leading-tight; }
+  .heading-md { @apply font-display text-2xl md:text-3xl font-bold; }
+  .label {
+    @apply font-mono text-xs tracking-[0.3em] uppercase text-neon/70;
+  }
+
+  /* ——— GRADIENT TEXT ——— */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #00FFD1 0%, #8B5CF6 50%, #F43F5E 100%);
+  }
+  .text-gradient-teal {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #00FFD1, #00a8a6);
+  }
+  .shimmer-text {
+    background: linear-gradient(90deg, #fff 0%, #00FFD1 40%, #8B5CF6 60%, #fff 100%);
+    background-size: 200% auto;
+    @apply bg-clip-text text-transparent animate-shimmer;
+  }
+
+  /* ——— CARDS ——— */
+  .glass-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.06);
+    @apply rounded-2xl shadow-card transition-all duration-500;
+  }
+  .glass-card:hover {
+    border-color: rgba(0,255,209,0.2);
+    @apply shadow-card-hover;
+  }
+  .neon-card {
+    @apply glass-card;
+    box-shadow: inset 0 1px 0 rgba(0,255,209,0.08);
+  }
+
+  /* ——— BUTTONS ——— */
+  .btn-neon {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-display font-semibold text-sm
+           bg-neon text-[#030712] transition-all duration-300 tracking-wide;
+  }
+  .btn-neon:hover { @apply shadow-neon-lg scale-105; }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-display font-semibold text-sm
+           border border-white/10 text-white/70 transition-all duration-300;
+  }
+  .btn-ghost:hover { @apply border-neon/40 text-neon bg-neon/5 scale-105; }
+
+  /* ——— TAGS / BADGES ——— */
+  .tech-tag {
+    @apply px-3 py-1 rounded-full font-mono text-xs border border-neon/20
+           bg-neon/5 text-neon/80 transition-all duration-200;
+  }
+  .tech-tag:hover { @apply border-neon/50 bg-neon/10 text-neon; }
+
+  /* ——— SECTION DIVIDER ——— */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,255,209,0.3), transparent);
+    @apply my-8;
+  }
+
+  /* ——— NAV LINK ——— */
+  .nav-link {
+    @apply relative text-white/50 hover:text-white font-body text-sm transition-colors duration-200;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-px bg-neon transition-all duration-300;
+  }
+  .nav-link.active { @apply text-neon; }
+  .nav-link.active::after,
+  .nav-link:hover::after { @apply w-full; }
+
+  /* ——— SKILL BAR ——— */
+  .skill-bar-track { @apply w-full h-1.5 bg-white/5 rounded-full overflow-hidden; }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00FFD1, #8B5CF6);
+    @apply rounded-full transition-all duration-1000;
+    animation: skillFill 1.5s ease forwards;
+  }
+
+  /* ——— TIMELINE ——— */
+  .timeline-dot {
+    @apply w-4 h-4 rounded-full border-2 border-neon bg-[#030712] z-10 shrink-0 mt-1;
+    box-shadow: 0 0 12px rgba(0,255,209,0.5);
+  }
+  .timeline-line {
+    @apply absolute left-1.5 top-6 bottom-0 w-px;
+    background: linear-gradient(to bottom, rgba(0,255,209,0.4), transparent);
+  }
+
+  /* ——— CURSOR GLOW (decorative) ——— */
+  .cursor-glow {
+    @apply pointer-events-none fixed w-96 h-96 rounded-full opacity-0 -translate-x-1/2 -translate-y-1/2;
+    background: radial-gradient(circle, rgba(0,255,209,0.06) 0%, transparent 70%);
+    transition: opacity 0.3s;
+    z-index: 9999;
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+  .animation-delay-700 { animation-delay: 0.7s; }
+  .animation-delay-900 { animation-delay: 0.9s; }
+  .animation-fill-both { animation-fill-mode: both; }
+}
+
+@keyframes skillFill {
+  from { width: 0; }
+}
